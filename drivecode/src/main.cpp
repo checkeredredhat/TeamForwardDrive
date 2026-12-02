@@ -99,7 +99,7 @@ void opcontrol(){
     subsystemsInit();
     while (true) {
         int left = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-        int right = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        int right = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
 
         chassis.tank(left, right);
 
