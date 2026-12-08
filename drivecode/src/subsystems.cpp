@@ -2,10 +2,10 @@
 
 namespace {
 pros::Motor intake(7, pros::MotorGearset::blue);
-pros::Motor flag(8, pros::MotorGearset::blue);
+pros::Motor flag(8, pros::MotorGearset::green);
 
-constexpr double FLAG_DOWN = 0;
-constexpr double FLAG_UP = 300;
+constexpr double FLAG_DOWN = 237;
+constexpr double FLAG_UP = -237;
 constexpr int FLAG_SPEED = 100;
 
 bool flagUp = false;
@@ -17,10 +17,10 @@ void subsystemsInit() {
 }
 
 void subsystemsUpdate(pros::Controller& controller) {
-    // Intake: R1 = in, R2 = out
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    // Intake: R2 = in, R1 = out
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
         intake.move(127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
         intake.move(-127);
     } else {
         intake.move(0);
