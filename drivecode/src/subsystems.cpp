@@ -1,13 +1,15 @@
 #include "subsystems.hpp"
 
-static pros::Motor intake(7, pros::MotorGearset::blue);   // match  real port  
-static pros::Motor flag(8, pros::MotorGearset::blue);       // match real real port  
+namespace {
+pros::Motor intake(7, pros::MotorGearset::blue);
+pros::Motor flag(8, pros::MotorGearset::blue);
 
-static constexpr double FLAG_DOWN  = 0;
-static constexpr double FLAG_UP    = 300;   // calibrate this
-static constexpr int    FLAG_SPEED = 100;   // rpm
+constexpr double FLAG_DOWN = 0;
+constexpr double FLAG_UP = 300;
+constexpr int FLAG_SPEED = 100;
 
-static bool flagUp = false;
+bool flagUp = false;
+}  // namespace
 
 void subsystemsInit() {
     flag.set_brake_mode(pros::MotorBrake::hold);
