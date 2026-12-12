@@ -103,7 +103,7 @@ void opcontrol(){
 
         chassis.tank(left, right);
 
-        subsystemsUpdate(controller);
+        subsystemsUpdate();
 
         pros::delay(10);
     };
